@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>لوحة تحكم البيانات</h1>
+        <input type="password" id="adminKey" placeholder="أدخل مفتاح الأدمن">
+        <button onclick="loadData()">عرض البيانات</button>
+        <table id="dataTable" border="1" style="margin-top:20px;width:100%;border-collapse:collapse;display:none;">
+            <thead>
+                <tr>
+                    <th>الاسم</th>
+                    <th>الاسم الرباعي</th>
+                    <th>الطول العشوائي</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+    </div>
+    <script>
+        async function loadData() {
+            const key = document.getElementById('adminKey').value;
+            const res = await fetch(`/data?key=${key}`);
+            if(res.status === 200) {
+                const data = await res.json();
+                const tbody = document.querySelector('#dataTable tbody');
+                tbody.innerHTML = '';
+                data.forEach(row => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `<td>${row.name}</td><td>${row.fullname}</td><td>${row.randomHeight}</td>`;
+                    tbody.appendChild(tr);
+                });
+                document.getElementById('dataTable').style.display = 'table';
+            } else {
+                alert('مفتاح الأدمن غير صحيح');
+            }
+        }
+    </script>
+</body>
+</html>
